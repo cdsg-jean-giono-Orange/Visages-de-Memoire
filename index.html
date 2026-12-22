@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Les Visages du Train fantôme</title>
 
@@ -11,10 +11,12 @@
 
 <style>
 :root {
-    --vert: #20352c;
-    --or: #c5aa78;
-    --papier: #f5f2e9;
-    --texte: #282d28;
+    --vert: #20362e;
+    --papier: #f6f3eb;
+    --or: #dfc89f;
+    --rouge: #85453e;
+    --ligne: #d8d1c4;
+    --texte: #26322c;
 }
 
 * {
@@ -23,30 +25,29 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 100px;
+    scroll-padding-top: 105px;
 }
 
 body {
     margin: 0;
     background: var(--papier);
     color: var(--texte);
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
+    font: 15px/1.6 Arial, sans-serif;
 }
 
 nav {
     position: sticky;
     top: 0;
-    z-index: 100;
+    z-index: 10;
     background: var(--vert);
-    padding: 18px;
     text-align: center;
+    padding: 15px;
 }
 
 nav a {
     display: inline-block;
+    margin: 5px 10px;
     color: white;
-    margin: 5px 12px;
     text-decoration: none;
 }
 
@@ -55,205 +56,265 @@ nav a:hover {
 }
 
 header {
-    background: linear-gradient(135deg, #16271f, #40594a);
+    background: linear-gradient(130deg, #142820, #40594a);
     color: white;
-    padding: 100px 25px;
     text-align: center;
+    padding: 74px 20px;
 }
 
 header h1 {
-    font-family: Georgia, serif;
-    font-size: clamp(35px, 7vw, 75px);
-    margin: 15px 0;
+    font: clamp(38px, 6vw, 72px)/1.1 Georgia, serif;
+    margin: 16px 0;
 }
 
-.subtitle {
+.surtitle {
     color: var(--or);
-    letter-spacing: 3px;
+    letter-spacing: 2px;
 }
 
 section {
-    max-width: 1200px;
+    max-width: 1180px;
     margin: auto;
-    padding: 55px 25px;
+    padding: 46px 24px;
 }
 
 h2 {
-    font-family: Georgia, serif;
-    font-size: 38px;
+    font: clamp(30px, 4vw, 42px)/1.15 Georgia, serif;
     color: var(--vert);
+    margin: 0 0 15px;
 }
 
 h3 {
-    font-family: Georgia, serif;
+    font: 23px Georgia, serif;
+    color: var(--vert);
+    margin: 10px 0;
 }
 
 .stats {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 50px;
-    padding: 30px;
-    background: #e8e3d8;
+    gap: 25px;
+    padding: 24px;
+    background: #e8e2d5;
     text-align: center;
+}
+
+.stats div {
+    min-width: 120px;
 }
 
 .stats strong {
     display: block;
-    font-size: 38px;
+    font: 39px Georgia, serif;
     color: var(--vert);
+}
+
+.button, button {
+    display: inline-block;
+    background: var(--vert);
+    color: white;
+    border: 0;
+    border-radius: 4px;
+    padding: 11px 16px;
+    cursor: pointer;
+    text-decoration: none;
+    font: 14px Arial;
+    margin: 4px 2px;
+}
+
+.button:hover, button:hover {
+    background: #52715d;
+}
+
+header .button {
+    background: var(--or);
+    color: #182d23;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.toolbar input {
+    flex: 2;
+    min-width: 210px;
+}
+
+.toolbar select {
+    flex: 1;
+    min-width: 180px;
+}
+
+input, select {
+    font: 15px Arial;
+    padding: 12px;
+    border: 1px solid var(--ligne);
+    border-radius: 4px;
+    background: white;
+    color: var(--texte);
+    max-width: 100%;
+}
+
+input:focus, select:focus,
+button:focus-visible, a:focus-visible {
+    outline: 2px solid var(--rouge);
+    outline-offset: 3px;
 }
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(
-        auto-fit, minmax(260px, 1fr)
-    );
-    gap: 22px;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(255px, 100%), 1fr));
+    gap: 15px;
 }
 
 .card {
     background: white;
-    padding: 24px;
-    border-radius: 8px;
-    border: 1px solid #d5cebf;
-    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid var(--ligne);
+    padding: 19px;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }
 
-.card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px #00000012;
+.card p {
+    margin: 7px 0 14px;
+}
+
+.card button {
+    margin-top: auto;
+}
+
+.card small {
+    color: #765044;
 }
 
 .card h3 {
-    font-size: 25px;
-    color: var(--vert);
-}
-
-button, .button {
-    display: inline-block;
-    background: var(--vert);
-    color: white;
-    border: none;
-    padding: 12px 19px;
-    border-radius: 5px;
-    cursor: pointer;
-    text-decoration: none;
-    margin: 5px 3px;
-    font-size: 14px;
-}
-
-button:hover, .button:hover {
-    background: #496552;
-}
-
-input, select {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #ccc6b8;
-    border-radius: 5px;
-    background: white;
-    font-size: 16px;
     margin: 8px 0;
 }
 
-.filtres {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 15px;
-}
-
-.initiales {
-    display: grid;
-    place-items: center;
-    width: 65px;
-    height: 65px;
-    border-radius: 50%;
-    background: #e8e3d8;
-    color: var(--vert);
-    font-family: Georgia, serif;
-    font-size: 28px;
-}
-
-.archive img {
+.photo {
     width: 100%;
-    height: 290px;
+    height: 265px;
     object-fit: contain;
-    background: #e8e3d8;
-    cursor: pointer;
+    background: #e7e1d4;
 }
 
 .note {
-    background: #ece7da;
-    padding: 15px;
-    border-left: 4px solid var(--or);
+    border-left: 4px solid #b39a70;
+    background: #ebe6da;
+    padding: 13px 15px;
+}
+
+.status {
+    color: #65736b;
+}
+
+details {
+    margin: 12px 0;
+}
+
+summary {
+    cursor: pointer;
+    color: var(--vert);
+    font-weight: bold;
+}
+
+.bande {
+    background: #e7eae2;
 }
 
 .timeline {
-    border-left: 3px solid var(--vert);
-    padding-left: 25px;
+    border-left: 2px solid #a68c65;
+    padding-left: 22px;
 }
 
-.event {
-    padding: 15px 0 25px;
+.timeline article {
+    padding: 9px 0 20px;
 }
 
-.event strong {
-    color: #895449;
-    font-size: 25px;
+.timeline b {
+    font: 24px Georgia, serif;
+    color: var(--rouge);
 }
 
 dialog {
-    width: min(850px, 94vw);
+    width: min(810px, 94vw);
     max-height: 90vh;
+    border: 0;
+    border-radius: 7px;
+    padding: 24px;
     overflow: auto;
-    border: none;
-    border-radius: 10px;
-    padding: 30px;
+    background: var(--papier);
 }
 
 dialog::backdrop {
-    background: #000a;
+    background: #14271dcc;
 }
 
 dialog img {
     max-width: 100%;
 }
 
+dialog a, #sources a, #justes a {
+    color: var(--rouge);
+}
+
+dialog .button,
+#sources .button,
+#justes .button {
+    color: white;
+}
+
 .fermer {
+    position: sticky;
+    top: 0;
     float: right;
+    z-index: 2;
 }
 
 iframe {
     width: 100%;
-    height: 450px;
-    border: 1px solid #ccc6b8;
-    border-radius: 6px;
+    height: 390px;
+    border: 1px solid var(--ligne);
 }
 
 footer {
+    text-align: center;
     background: var(--vert);
     color: white;
-    padding: 35px;
-    text-align: center;
+    padding: 25px;
 }
 
-@media (max-width: 600px) {
-    .filtres {
-        grid-template-columns: 1fr;
-    }
-
-    header {
-        padding: 60px 20px;
+@media(max-width: 600px) {
+    nav {
+        padding: 8px;
     }
 
     nav a {
         font-size: 12px;
-        margin: 5px;
+        margin: 4px;
+    }
+
+    header {
+        padding: 45px 15px;
     }
 
     section {
-        padding: 35px 18px;
+        padding: 32px 16px;
+    }
+
+    .stats {
+        gap: 15px;
+    }
+
+    .stats strong {
+        font-size: 30px;
     }
 }
 </style>
@@ -263,16 +324,19 @@ footer {
 
 <nav>
     <a href="#accueil">Accueil</a>
-    <a href="#histoire">Histoire</a>
-    <a href="#personnes">Biographies</a>
+    <a href="#train">Train fantôme</a>
+    <a href="#justes">Les Justes</a>
     <a href="#archives">Archives</a>
     <a href="#chronologie">Chronologie</a>
-    <a href="#carte">Carte interactive</a>
+    <a href="#carte">Carte</a>
     <a href="#sources">Sources</a>
 </nav>
 
 <header id="accueil">
-    <p class="subtitle">1944 — HISTOIRE ET MÉMOIRE</p>
+
+    <p class="surtitle">
+        HISTOIRE • RÉSISTANCE • MÉMOIRE
+    </p>
 
     <h1>Les Visages du Train fantôme</h1>
 
@@ -281,199 +345,350 @@ footer {
         transmettre la mémoire.
     </p>
 
-    <a class="button" href="#personnes">
-        Découvrir les personnes
+    <a class="button" href="#train">
+        Explorer le Train fantôme
     </a>
 
-    <a class="button" href="#archives">
-        Consulter les archives
+    <a class="button" href="#justes">
+        Découvrir les Justes parmi les Nations
     </a>
+
 </header>
 
 <div class="stats">
+
     <div>
-        <strong id="totalPersonnes">0</strong>
-        Personnes répertoriées
+        <strong id="nbTrain">—</strong>
+        Fiches du Train fantôme
     </div>
 
     <div>
-        <strong id="totalArchives">0</strong>
-        Pages d'archives distinctes
+        <strong id="nbJustes">—</strong>
+        Noms de Justes
     </div>
 
     <div>
-        <strong id="totalPhotos">0</strong>
-        Fiches mentionnant des photographies
+        <strong id="nbNotices">—</strong>
+        Récits de sauvetage
     </div>
+
+    <div>
+        <strong id="nbArchives">—</strong>
+        Archives distinctes
+    </div>
+
+    <div>
+        <strong id="nbPhotos">—</strong>
+        Mentions photographiques
+    </div>
+
 </div>
 
-<section id="histoire">
+<section id="train">
 
-    <h2>Un devoir de mémoire</h2>
-
-    <p>
-        Les Visages du Train fantôme est un projet
-        historique et mémoriel consacré aux personnes
-        liées au convoi de déportation de 1944.
-    </p>
+    <h2>Les personnes du Train fantôme</h2>
 
     <p>
-        Ce projet rassemble les parcours des déportés,
-        des résistants, des personnes ayant porté secours,
-        des témoins et des acteurs du travail de mémoire.
+        Déportés, témoins, personnes ayant porté secours
+        et acteurs de la mémoire, selon les fiches du projet.
     </p>
 
-</section>
-
-<section id="personnes">
-
-    <h2>Répertoire des personnes</h2>
-
-    <p id="statut">Chargement des dossiers...</p>
+    <p class="status" id="statutTrain">
+        Chargement du ZIP…
+    </p>
 
     <details>
-        <summary>Importer manuellement un ZIP</summary>
-        <input type="file" id="importZIP" accept=".zip">
-    </details>
-
-    <div class="filtres">
+        <summary>Importer le ZIP manuellement</summary>
 
         <input
-            id="recherche"
+            type="file"
+            id="fichierTrain"
+            accept=".zip"
+            aria-label="Importer le ZIP du Train fantôme"
+        >
+    </details>
+
+    <div class="toolbar">
+
+        <input
+            id="rechercheTrain"
             type="search"
-            placeholder="Rechercher un nom, un lieu, un mot-clé..."
+            placeholder="Nom, lieu, mot-clé…"
+            aria-label="Rechercher une fiche du Train fantôme"
         >
 
-        <select id="filtre">
-            <option value="tous">Toutes les personnes</option>
-            <option value="photos">Mentions photographiques</option>
-            <option value="archives">Pages sources disponibles</option>
+        <select id="filtreTrain" aria-label="Filtrer les fiches">
+
+            <option value="">
+                Toutes les fiches
+            </option>
+
+            <option value="photo">
+                Mentions photographiques
+            </option>
+
+            <option value="archive">
+                Pages sources disponibles
+            </option>
+
         </select>
 
     </div>
 
-    <p id="resultats"></p>
+    <p class="status" id="compteTrain"></p>
 
-    <div class="grid" id="listePersonnes"></div>
+    <div class="grid" id="listeTrain"></div>
 
 </section>
 
+<div class="bande">
+
+<section id="justes">
+
+    <h2>Les Justes parmi les Nations</h2>
+
+    <p>
+        Découvrez les parcours de personnes reconnues
+        pour avoir secouru des Juifs persécutés pendant
+        la Shoah.
+    </p>
+
+    <p>
+        Ce répertoire distinct reprend le recueil fourni.
+        Une notice peut être commune à plusieurs personnes.
+        Le titre n'est pas attribué automatiquement
+        aux personnes liées au Train fantôme.
+    </p>
+
+    <p class="status" id="statutJustes">
+        Chargement du document Word…
+    </p>
+
+    <details>
+
+        <summary>
+            Comprendre le titre de Juste parmi les Nations
+        </summary>
+
+        <div id="introJustes"></div>
+
+    </details>
+
+    <details>
+
+        <summary>
+            Importer le document Word manuellement
+        </summary>
+
+        <input
+            type="file"
+            id="fichierJustes"
+            accept=".docx"
+            aria-label="Importer le document des Justes"
+        >
+
+    </details>
+
+    <div class="toolbar">
+
+        <input
+            id="rechercheJustes"
+            type="search"
+            placeholder="Nom, lieu, année, mot-clé…"
+            aria-label="Rechercher un Juste"
+        >
+
+        <select
+            id="filtreJustes"
+            aria-label="Filtrer par thème"
+        >
+
+            <option value="">
+                Tous les thèmes
+            </option>
+
+        </select>
+
+    </div>
+
+    <p class="status" id="compteJustes"></p>
+
+    <div class="grid" id="listeJustes"></div>
+
+</section>
+
+</div>
+
 <section id="archives">
 
-    <h2>Galerie des archives</h2>
-
-    <div class="grid" id="listeArchives"></div>
+    <h2>Archives du Train fantôme</h2>
 
     <p class="note">
-        Une page source ne constitue pas nécessairement
-        un portrait de la personne concernée.
-        Les photographies collectives non légendées
-        ne sont pas attribuées arbitrairement.
+        Une page source n'est pas nécessairement un portrait.
+        Les photographies non légendées ne sont pas
+        attribuées arbitrairement.
     </p>
+
+    <div class="grid" id="listeArchives"></div>
 
 </section>
 
 <section id="chronologie">
 
-    <h2>Chronologie historique</h2>
+    <h2>Chronologie du Train fantôme</h2>
 
     <div class="timeline" id="listeChronologie"></div>
 
-    <p class="note">
-        Cette chronologie présente les repères identifiés
-        dans les fiches du dossier et reste non exhaustive.
+    <p class="status">
+        Repères partiels tirés des fiches de recherche.
     </p>
 
 </section>
 
 <section id="carte">
 
-    <h2>Carte interactive des lieux de mémoire</h2>
+    <h2>Les lieux cités</h2>
 
-    <select id="selectionLieu">
+    <select id="lieux" aria-label="Sélectionner un lieu">
+
         <option value="44.0092,4.8733">Sorgues</option>
+
         <option value="47.3167,5.0167">Dijon</option>
-        <option value="44.8259,-0.5567">Bordeaux Saint-Jean</option>
-        <option value="43.8653,1.2761">Dieupentale</option>
+
+        <option value="44.8259,-0.5567">
+            Bordeaux Saint-Jean
+        </option>
+
+        <option value="43.8653,1.2761">
+            Dieupentale
+        </option>
+
         <option value="48.2682,11.4688">Dachau</option>
-        <option value="53.1897,13.1644">Ravensbrück</option>
+
+        <option value="53.1897,13.1644">
+            Ravensbrück
+        </option>
+
     </select>
 
-    <iframe id="map" title="Carte des lieux de mémoire"></iframe>
-
-    <p>
-        La carte représente les lieux cités dans les dossiers,
-        et non le trajet intégral du convoi.
+    <p class="status">
+        Les repères ne reconstituent pas
+        le trajet intégral du convoi.
     </p>
+
+    <iframe
+        title="Carte OpenStreetMap"
+        id="map"
+        loading="lazy"
+    ></iframe>
 
 </section>
 
 <section id="sources">
 
-    <h2>Sources documentaires</h2>
+    <h2>Sources et documents originaux</h2>
 
-    <div id="indexOriginal"></div>
+    <details>
 
-    <h3>Sources complémentaires</h3>
+        <summary>Index du Train fantôme</summary>
 
-    <ul>
-        <li>
-            <a href="https://www.lesdeportesdutrainfantome.org/"
-               target="_blank" rel="noopener">
-                Les Déportés du Train fantôme
-            </a>
-        </li>
+        <div id="indexTrain"></div>
 
-        <li>
-            <a href="https://www.lesdeportesdutrainfantome.org/ville_sorgues.htm"
-               target="_blank" rel="noopener">
-                Les témoignages de Sorgues
-            </a>
-        </li>
+    </details>
 
-        <li>
-            <a href="https://lesdeportesdutrainfantome.org/galerie_photos_amicale.htm"
-               target="_blank" rel="noopener">
-                Galerie photographique de l'Amicale
-            </a>
-        </li>
-    </ul>
+    <details>
+
+        <summary>Références générales des Justes</summary>
+
+        <div id="refsJustes"></div>
+
+    </details>
+
+    <div id="downloads"></div>
 
     <p class="note">
-        Les informations sont issues des documents fournis.
-        Les droits de reproduction et de diffusion des
-        archives doivent être vérifiés.
+        Les informations sont reprises des documents fournis,
+        sans nouvelle vérification historique indépendante.
+        Les droits de diffusion des documents et des
+        photographies doivent être vérifiés avant publication.
     </p>
 
 </section>
 
 <footer>
-    <h3>Les Visages du Train fantôme</h3>
+
+    <h3 style="color:white">
+        Les Visages du Train fantôme
+    </h3>
+
     <p>Projet historique et mémoriel</p>
+
     <p>Retrouver les noms, transmettre la mémoire.</p>
+
 </footer>
 
 <dialog id="modal">
 
-    <button class="fermer" id="fermerModal">
+    <button class="fermer" id="fermer">
         Fermer ×
     </button>
 
-    <div id="contenuModal"></div>
+    <div id="contenu"></div>
 
 </dialog>
 
 <script>
 
-const NOM_ZIP = "Dossiers_Train_fantome_Word(1).zip";
+// ==========================================
+// FICHIERS À CHARGER DEPUIS GITHUB
+// ==========================================
 
-let personnes = [];
-let archives = [];
-let urls = [];
+const FICHIERS = {
+
+    train: [
+        "Dossiers_Train_fantome_Word(2).zip",
+        "Dossiers_Train_fantome_Word(1).zip",
+        "Dossiers_Train_fantome_Word.zip"
+    ],
+
+    justes: [
+        "Les_Justes_parmi_les_Nations_161_personnes(1).docx",
+        "Les_Justes_parmi_les_Nations_161_personnes.docx"
+    ]
+
+};
 
 const $ = id => document.getElementById(id);
 
-function creer(tag, texte = "", classe = "") {
+const W =
+    "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+
+const R =
+    "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+
+let train = [];
+
+let archives = [];
+
+let justes = [];
+
+let notices = new Map();
+
+let indexTrain = [];
+
+let rTrain = null;
+
+let rJustes = null;
+
+let urlsTrain = [];
+
+let urlsJustes = [];
+
+// ==========================================
+// OUTILS GÉNÉRAUX
+// ==========================================
+
+function el(tag, texte = "", classe = "") {
 
     const e = document.createElement(tag);
 
@@ -484,341 +699,212 @@ function creer(tag, texte = "", classe = "") {
     return e;
 }
 
-function normaliser(texte) {
+function bouton(texte, action) {
 
-    return texte
+    const b = el("button", texte);
+
+    b.type = "button";
+
+    b.onclick = action;
+
+    return b;
+}
+
+function normaliser(s) {
+
+    return String(s)
         .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase();
+        .replace(/\p{M}/gu, "")
+        .toLowerCase()
+        .replace(/ł/g, "l");
 }
 
-function urlFichier(blob) {
+function correspond(texte, requete) {
 
-    const url = URL.createObjectURL(blob);
-
-    urls.push(url);
-
-    return url;
+    return normaliser(requete)
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .every(m => normaliser(texte).includes(m));
 }
 
-function telecharger(url, nom, titre) {
+function lien(url, texte, nom) {
 
-    const a = creer("a", titre, "button");
+    const a = el("a", texte, nom ? "button" : "");
 
     a.href = url;
 
-    a.download = nom;
+    if (nom) {
+
+        a.download = nom;
+
+    } else {
+
+        a.target = "_blank";
+
+        a.rel = "noopener noreferrer";
+
+    }
 
     return a;
 }
 
-function ouvrirModal() {
+function blobURL(data, type, groupe) {
 
-    if (!$("modal").open) {
-
-        $("modal").showModal();
-
-    }
-
-    $("modal").scrollTop = 0;
-}
-
-async function lireDOCX(fichier) {
-
-    const word = await JSZip.loadAsync(
-        await fichier.async("uint8array")
+    const u = URL.createObjectURL(
+        new Blob([data], { type })
     );
 
-    const xmlFichier = word.file("word/document.xml");
+    (
+        groupe === "train" ? urlsTrain : urlsJustes
+    ).push(u);
 
-    if (!xmlFichier) {
+    return u;
+}
 
-        throw new Error("Document Word non reconnu");
-
-    }
-
-    const xml = await xmlFichier.async("string");
+function xml(s) {
 
     const doc = new DOMParser()
-        .parseFromString(xml, "text/xml");
+        .parseFromString(s, "application/xml");
 
-    return Array.from(
-        doc.getElementsByTagNameNS("*", "p")
-    ).map(p => {
+    if (doc.getElementsByTagName("parsererror").length) {
 
-        return Array.from(
-            p.getElementsByTagNameNS("*", "t")
-        ).map(t => t.textContent).join("");
+        throw Error("XML Word invalide");
 
-    }).filter(Boolean);
+    }
+
+    return doc;
 }
 
-function valeurRubrique(paragraphes, rubrique) {
+function texte(n) {
 
-    const i = paragraphes.indexOf(rubrique);
-
-    return i === -1
-        ? ""
-        : paragraphes[i + 1] || "";
+    return [
+        ...n.getElementsByTagNameNS(W, "t")
+    ].map(x => x.textContent).join("");
 }
 
-async function chargerDonnees(donnees) {
+// ==========================================
+// LECTURE AUTOMATIQUE DES DOCUMENTS WORD
+// ==========================================
 
-    $("statut").textContent = "Analyse des archives...";
+async function lireWord(data) {
 
-    const zip = await JSZip.loadAsync(donnees);
+    const z = await JSZip.loadAsync(data);
 
-    urls.forEach(url => URL.revokeObjectURL(url));
+    const f = z.file("word/document.xml");
 
-    urls = [];
+    if (!f) {
 
-    personnes = [];
+        throw Error("Document Word illisible");
 
-    archives = [];
+    }
 
-    $("indexOriginal").replaceChildren();
+    const doc = xml(await f.async("string"));
 
-    const imagesUniques = new Map();
+    const relations = new Map();
 
-    const erreurs = [];
+    const rel = z.file(
+        "word/_rels/document.xml.rels"
+    );
 
-    for (const [chemin, fichier] of
-        Object.entries(zip.files)) {
+    if (rel) {
 
-        if (fichier.dir) continue;
+        const documentRelations = xml(
+            await rel.async("string")
+        );
 
-        const nomFichier = chemin.split("/").pop();
+        for (const e of documentRelations
+            .getElementsByTagNameNS("*", "Relationship")) {
 
-        const dossier = chemin
-            .split("/")
-            .slice(0, -1)
-            .join("/");
+            const url = e.getAttribute("Target") || "";
 
-        try {
+            if (/^https?:\/\//i.test(url)) {
 
-            if (/\.docx$/i.test(chemin)) {
+                relations.set(
+                    e.getAttribute("Id"),
+                    url
+                );
 
-                const paragraphes = await lireDOCX(fichier);
-
-                const url = urlFichier(new Blob(
-                    [await fichier.async("uint8array")],
-                    {
-                        type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-                    }
-                ));
-
-                if (/^index\.docx$/i.test(nomFichier)) {
-
-                    paragraphes.forEach(p => {
-
-                        $("indexOriginal").append(
-                            creer("p", p)
-                        );
-
-                    });
-
-                    $("indexOriginal").append(
-                        telecharger(
-                            url,
-                            nomFichier,
-                            "Télécharger l'index original"
-                        )
-                    );
-
-                } else {
-
-                    const photographie = valeurRubrique(
-                        paragraphes, "Photographies"
-                    );
-
-                    personnes.push({
-
-                        nom: paragraphes[0]
-                            || dossier.split("/").pop(),
-
-                        dossier: dossier,
-
-                        texte: paragraphes,
-
-                        role: valeurRubrique(
-                            paragraphes,
-                            "Rôle et informations"
-                        ),
-
-                        source: valeurRubrique(
-                            paragraphes,
-                            "Source"
-                        ),
-
-                        photo: photographie,
-
-                        mentionPhoto: Boolean(photographie)
-                            && !/^aucune/i.test(photographie),
-
-                        url: url
-
-                    });
-                }
             }
 
-            if (/\.(jpg|jpeg|png|webp)$/i.test(chemin)) {
-
-                const base64 = await fichier.async("base64");
-
-                if (imagesUniques.has(base64)) {
-
-                    imagesUniques.get(base64)
-                        .dossiers.push(dossier);
-
-                } else {
-
-                    const extension = nomFichier
-                        .split(".").pop().toLowerCase();
-
-                    const type = extension === "jpg"
-                        ? "image/jpeg"
-                        : "image/" + extension;
-
-                    const url = urlFichier(new Blob(
-                        [await fichier.async("uint8array")],
-                        { type: type }
-                    ));
-
-                    const archive = {
-
-                        nom: nomFichier,
-
-                        url: url,
-
-                        dossiers: [dossier]
-
-                    };
-
-                    archives.push(archive);
-
-                    imagesUniques.set(base64, archive);
-                }
-            }
-
-        } catch (erreur) {
-
-            erreurs.push(chemin);
-
-            console.error(chemin, erreur);
         }
 
     }
 
-    personnes.sort((a, b) =>
-        a.nom.localeCompare(b.nom, "fr")
-    );
+    return [
+        ...doc.getElementsByTagNameNS(W, "p")
+    ].map(p => {
 
-    $("totalPersonnes").textContent = personnes.length;
+        const style = p
+            .getElementsByTagNameNS(W, "pStyle")[0]
+            ?.getAttributeNS(W, "val") || "";
 
-    $("totalArchives").textContent = archives.length;
+        const liens = [
+            ...p.getElementsByTagNameNS(W, "hyperlink")
+        ].map(h => ({
 
-    $("totalPhotos").textContent = personnes.filter(
-        p => p.mentionPhoto
-    ).length;
+            titre: texte(h),
 
-    $("statut").textContent =
-        "Fonds documentaire chargé.";
+            url: relations.get(
+                h.getAttributeNS(R, "id")
+            )
 
-    if (erreurs.length) {
+        })).filter(h => h.url);
 
-        $("statut").textContent +=
-            " Documents non lus : " + erreurs.join(", ");
-    }
+        return {
 
-    afficherPersonnes();
+            texte: texte(p),
 
-    afficherArchives();
+            style,
 
-    afficherChronologie();
+            liens
+
+        };
+
+    }).filter(p => p.texte.trim());
+
 }
 
-function archivesPersonne(personne) {
+function paragraphe(p) {
 
-    return archives.filter(
-        a => a.dossiers.includes(personne.dossier)
+    const bloc = el("div");
+
+    const ligne = el("p");
+
+    const morceaux = p.texte.split(
+        /(https?:\/\/[^\s]+)/g
     );
-}
 
-function afficherPersonnes() {
+    morceaux.forEach(s => {
 
-    const recherche = normaliser(
-        $("recherche").value
-    ).trim().split(/\s+/).filter(Boolean);
+        ligne.append(
 
-    const filtre = $("filtre").value;
+            /^https?:\/\//i.test(s)
+                ? lien(s, s)
+                : document.createTextNode(s)
 
-    const liste = $("listePersonnes");
-
-    liste.replaceChildren();
-
-    const resultats = personnes.filter(p => {
-
-        const texte = normaliser(
-            p.nom + " " + p.texte.join(" ")
         );
-
-        return recherche.every(mot => texte.includes(mot))
-            && (filtre !== "photos" || p.mentionPhoto)
-            && (filtre !== "archives"
-                || archivesPersonne(p).length > 0);
 
     });
 
-    $("resultats").textContent =
-        resultats.length + " fiche(s) sur " + personnes.length;
+    bloc.append(ligne);
 
-    resultats.forEach(p => {
+    p.liens.forEach(h => {
 
-        const carte = creer("article", "", "card");
+        bloc.append(
 
-        const initiales = p.nom.split(/\s+/)
-            .slice(0, 2).map(n => n[0]).join("");
+            lien(h.url, h.titre + " ↗"),
 
-        carte.append(
-            creer("div", initiales, "initiales"),
-            creer("h3", p.nom),
-            creer("p", p.role || "Consulter la fiche.")
+            el("br")
+
         );
-
-        if (archivesPersonne(p).length) {
-
-            carte.append(
-                creer("small", "Page source disponible")
-            );
-
-        }
-
-        const bouton = creer("button", "Consulter la fiche");
-
-        bouton.onclick = () => afficherFiche(p);
-
-        carte.append(creer("br"), bouton);
-
-        liste.append(carte);
 
     });
 
-    if (!resultats.length) {
-
-        liste.append(
-            creer("p", "Aucun résultat.")
-        );
-
-    }
+    return bloc;
 }
 
-function afficherFiche(personne) {
-
-    const contenu = $("contenuModal");
-
-    contenu.replaceChildren(
-        creer("h2", personne.nom)
-    );
+function afficherParagraphes(cible, ps) {
 
     const rubriques = [
 
@@ -832,275 +918,1220 @@ function afficherFiche(personne) {
 
     ];
 
-    personne.texte.slice(1).forEach(p => {
+    for (const p of ps) {
 
-        contenu.append(
-            creer(rubriques.includes(p) ? "h3" : "p", p)
+        cible.append(
+
+            rubriques.includes(p.texte)
+            || p.style === "Heading1"
+            || p.style === "Heading2"
+
+            ? el("h3", p.texte)
+
+            : paragraphe(p)
+
+        );
+
+    }
+
+}
+
+function rubrique(ps, t) {
+
+    const i = ps.findIndex(p => p.texte === t);
+
+    return i >= 0 ? ps[i + 1]?.texte || "" : "";
+
+}
+
+// ==========================================
+// FENÊTRES INTERACTIVES
+// ==========================================
+
+function ouvrir(titre) {
+
+    const c = $("contenu");
+
+    c.replaceChildren(el("h2", titre));
+
+    if (!$("modal").open) {
+
+        $("modal").showModal();
+
+    }
+
+    $("modal").scrollTop = 0;
+
+    return c;
+}
+
+function cartes(vide, cible) {
+
+    if (!cible.childElementCount) {
+
+        cible.append(el("p", vide, "status"));
+
+    }
+
+}
+
+// ==========================================
+// IMPORTATION DU TRAIN FANTÔME
+// ==========================================
+
+async function importerTrain(data, nom) {
+
+    const zip = await JSZip.loadAsync(data);
+
+    const personnes = [];
+
+    const images = new Map();
+
+    const erreurs = [];
+
+    let idx = [];
+
+    urlsTrain.forEach(URL.revokeObjectURL);
+
+    urlsTrain = [];
+
+    rTrain = {
+
+        url: blobURL(data, "application/zip", "train"),
+
+        nom
+
+    };
+
+    for (const [chemin, f] of Object.entries(zip.files)) {
+
+        if (f.dir) continue;
+
+        const dossier = chemin
+            .split("/")
+            .slice(0, -1)
+            .join("/");
+
+        const base = chemin.split("/").pop();
+
+        try {
+
+            if (/\.docx$/i.test(base)) {
+
+                const bytes = await f.async("uint8array");
+
+                const p = await lireWord(bytes);
+
+                if (/^index\.docx$/i.test(base)) {
+
+                    idx = p;
+
+                    rTrain.index = blobURL(
+
+                        bytes,
+
+                        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+
+                        "train"
+
+                    );
+
+                } else {
+
+                    const photo = rubrique(
+
+                        p,
+
+                        "Photographies"
+
+                    );
+
+                    personnes.push({
+
+                        nom: p[0]?.texte || dossier,
+
+                        dossier,
+
+                        p,
+
+                        role: rubrique(p, "Rôle et informations"),
+
+                        photo: !!photo && !/^aucune/i.test(photo),
+
+                        url: blobURL(
+
+                            bytes,
+
+                            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+
+                            "train"
+
+                        )
+
+                    });
+
+                }
+
+            } else if (/\.(jpe?g|png|webp)$/i.test(base)) {
+
+                const cle = await f.async("base64");
+
+                if (images.has(cle)) {
+
+                    images.get(cle).dossiers.add(dossier);
+
+                } else {
+
+                    images.set(cle, {
+
+                        nom: base,
+
+                        dossiers: new Set([dossier]),
+
+                        url: blobURL(
+
+                            await f.async("uint8array"),
+
+                            "image/" + (
+                                /jpe?g$/i.test(base)
+                                ? "jpeg"
+                                : base.split(".").pop().toLowerCase()
+                            ),
+
+                            "train"
+
+                        )
+
+                    });
+
+                }
+
+            } else {
+
+                erreurs.push(
+                    chemin + " (format non pris en charge)"
+                );
+
+            }
+
+        } catch (e) {
+
+            erreurs.push(chemin);
+
+        }
+
+    }
+
+    train = personnes.sort(
+        (a, b) => a.nom.localeCompare(b.nom, "fr")
+    );
+
+    archives = [...images.values()];
+
+    indexTrain = idx;
+
+    $("nbTrain").textContent = train.length;
+
+    $("nbArchives").textContent = archives.length;
+
+    $("nbPhotos").textContent = train.filter(
+        p => p.photo
+    ).length;
+
+    $("statutTrain").textContent =
+
+        nom + " — " + train.length + " fiches chargées."
+
+        + (erreurs.length
+
+            ? " Fichiers non lus : " + erreurs.join(", ")
+
+            : "");
+
+    $("indexTrain").replaceChildren();
+
+    afficherParagraphes($("indexTrain"), indexTrain);
+
+    afficherTrain();
+
+    afficherArchives();
+
+    afficherChronologie();
+
+    afficherDownloads();
+
+}
+
+// ==========================================
+// IMPORTATION DES 161 JUSTES
+// ==========================================
+
+async function importerJustes(data, nom) {
+
+    const ps = await lireWord(data);
+
+    const ns = new Map();
+
+    const intro = [];
+
+    const refs = [];
+
+    const index = [];
+
+    const noms = [];
+
+    let zone = "intro";
+
+    let theme = "";
+
+    let notice = null;
+
+    for (const p of ps) {
+
+        if (p.style === "Heading1") {
+
+            if (/^\d+\.\s/.test(p.texte)) {
+
+                theme = p.texte.replace(
+                    /^\d+\.\s*/, ""
+                );
+
+                zone = "notices";
+
+            } else if (/^Index alphabétique/.test(p.texte)) {
+
+                zone = "index";
+
+            } else if (/^Références générales/.test(p.texte)) {
+
+                zone = "refs";
+
+            } else {
+
+                zone = "intro";
+
+            }
+
+            notice = null;
+
+        }
+
+        if (zone === "intro") {
+
+            intro.push(p);
+
+            continue;
+
+        }
+
+        if (zone === "refs") {
+
+            refs.push(p);
+
+            continue;
+
+        }
+
+        if (zone === "index") {
+
+            if (p.style === "Indexentry") {
+
+                const ligne = p.texte.replace(
+                    /^\S+\s+/, ""
+                );
+
+                for (const item of ligne.split(/\s*;\s*/)) {
+
+                    const m = item.match(
+                        /^(.+?)\s*\(n°\s*(\d+)\)$/
+                    );
+
+                    if (m) {
+
+                        index.push({
+
+                            nom: m[1],
+
+                            numero: Number(m[2])
+
+                        });
+
+                    }
+
+                }
+
+            }
+
+            continue;
+
+        }
+
+        if (p.style === "Heading2") {
+
+            const m = p.texte.match(
+                /^(\d+)\.\s*(.+)$/
+            );
+
+            if (m) {
+
+                notice = {
+
+                    numero: Number(m[1]),
+
+                    titre: m[2],
+
+                    theme,
+
+                    meta: "",
+
+                    p: []
+
+                };
+
+                ns.set(notice.numero, notice);
+
+            }
+
+        } else if (notice) {
+
+            if (p.style === "Noticemetadata") {
+
+                notice.meta = p.texte;
+
+            } else {
+
+                notice.p.push(p);
+
+            }
+
+        }
+
+    }
+
+    for (const i of index) {
+
+        const n = ns.get(i.numero);
+
+        if (n) {
+
+            noms.push({
+
+                ...i,
+
+                notice: n
+
+            });
+
+        }
+
+    }
+
+    if (!noms.length || !ns.size) {
+
+        throw Error(
+            "Structure du recueil non reconnue (titres et index Word nécessaires)."
+        );
+
+    }
+
+    urlsJustes.forEach(URL.revokeObjectURL);
+
+    urlsJustes = [];
+
+    rJustes = {
+
+        nom,
+
+        url: blobURL(
+
+            data,
+
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+
+            "justes"
+
+        )
+
+    };
+
+    justes = noms;
+
+    notices = ns;
+
+    $("nbJustes").textContent = justes.length;
+
+    $("nbNotices").textContent = notices.size;
+
+    const manquants = index.length - noms.length;
+
+    const orphelines = [...ns.keys()].filter(
+        id => !noms.some(j => j.numero === id)
+    );
+
+    $("statutJustes").textContent =
+
+        nom + " — " + justes.length
+
+        + " personnes, " + notices.size + " notices."
+
+        + (manquants || orphelines.length
+
+            ? " Attention : index ou notices incomplets."
+
+            : "");
+
+    $("introJustes").replaceChildren();
+
+    afficherParagraphes($("introJustes"), intro);
+
+    $("refsJustes").replaceChildren();
+
+    afficherParagraphes($("refsJustes"), refs);
+
+    $("filtreJustes").replaceChildren(
+        new Option("Tous les thèmes", "")
+    );
+
+    [
+        ...new Set(
+            [...ns.values()].map(n => n.theme)
+        )
+    ].forEach(t => {
+
+        $("filtreJustes").append(
+
+            new Option(
+
+                t + " (" + justes.filter(
+                    j => j.notice.theme === t
+                ).length + ")",
+
+                t
+
+            )
+
         );
 
     });
 
-    const documents = archivesPersonne(personne);
+    afficherJustes();
 
-    if (documents.length) {
+    afficherDownloads();
 
-        contenu.append(
-            creer("h3", "Pages sources numérisées")
-        );
+}
 
-        documents.forEach(archive => {
+// ==========================================
+// RÉPERTOIRE DU TRAIN FANTÔME
+// ==========================================
 
-            const img = creer("img");
+const pagesDe = p => archives.filter(
+    a => a.dossiers.has(p.dossier)
+);
 
-            img.src = archive.url;
+function afficherTrain() {
 
-            img.alt = "Page source documentaire";
+    const cible = $("listeTrain");
 
-            contenu.append(img);
+    const q = $("rechercheTrain").value;
 
-        });
-    }
+    const f = $("filtreTrain").value;
 
-    contenu.append(
-        telecharger(
-            personne.url,
-            personne.nom + ".docx",
-            "Télécharger la fiche originale"
+    cible.replaceChildren();
+
+    const r = train.filter(p =>
+
+        correspond(
+
+            p.nom + " " + p.p.map(
+                x => x.texte
+            ).join(" "),
+
+            q
+
         )
+
+        && (
+
+            !f
+
+            || f === "photo" && p.photo
+
+            || f === "archive" && pagesDe(p).length
+
+        )
+
     );
 
-    ouvrirModal();
+    $("compteTrain").textContent =
+
+        r.length + " fiche(s) sur " + train.length;
+
+    for (const p of r) {
+
+        const c = el("article", "", "card");
+
+        c.append(
+
+            el("h3", p.nom),
+
+            el("p", p.role || "Consulter la fiche"),
+
+            el(
+
+                "small",
+
+                pagesDe(p).length
+
+                    ? "Page source disponible"
+
+                    : p.photo
+
+                        ? "Mention photo"
+
+                        : "Pas de photo vérifiée"
+
+            ),
+
+            bouton(
+
+                "Lire la fiche",
+
+                () => ficheTrain(p)
+
+            )
+
+        );
+
+        cible.append(c);
+
+    }
+
+    cartes("Aucune fiche correspondante.", cible);
+
 }
+
+function ficheTrain(p) {
+
+    const c = ouvrir(p.nom);
+
+    afficherParagraphes(c, p.p.slice(1));
+
+    for (const a of pagesDe(p)) {
+
+        c.append(
+
+            bouton(
+
+                "Voir la page source",
+
+                () => ficheArchive(a)
+
+            )
+
+        );
+
+    }
+
+    c.append(
+
+        lien(
+
+            p.url,
+
+            "Télécharger la fiche originale",
+
+            p.nom + ".docx"
+
+        )
+
+    );
+
+}
+
+// ==========================================
+// RÉPERTOIRE DES JUSTES
+// ==========================================
+
+function afficherJustes() {
+
+    const cible = $("listeJustes");
+
+    const q = $("rechercheJustes").value;
+
+    const f = $("filtreJustes").value;
+
+    cible.replaceChildren();
+
+    const r = justes.filter(j => {
+
+        const n = j.notice;
+
+        return (
+
+            !f || n.theme === f
+
+        ) && correspond(
+
+            j.nom + " "
+
+            + n.titre + " "
+
+            + n.meta + " "
+
+            + n.theme + " "
+
+            + n.p.map(p => p.texte).join(" "),
+
+            q
+
+        );
+
+    });
+
+    $("compteJustes").textContent =
+
+        r.length + " personne(s) sur " + justes.length;
+
+    for (const j of r) {
+
+        const n = j.notice;
+
+        const c = el("article", "", "card");
+
+        c.append(
+
+            el("small", n.theme),
+
+            el("h3", j.nom),
+
+            el("p", n.meta),
+
+            bouton(
+
+                "Lire le récit de sauvetage",
+
+                () => ficheJuste(j)
+
+            )
+
+        );
+
+        cible.append(c);
+
+    }
+
+    cartes("Aucun Juste correspondant.", cible);
+
+}
+
+function ficheJuste(j) {
+
+    const n = j.notice;
+
+    const c = ouvrir(j.nom);
+
+    c.append(
+
+        el("small", n.theme),
+
+        el(
+
+            "h3",
+
+            "Notice " + n.numero + " — " + n.titre
+
+        ),
+
+        el("p", n.meta, "note")
+
+    );
+
+    afficherParagraphes(c, n.p);
+
+    const autres = justes.filter(
+
+        x => x.numero === n.numero && x.nom !== j.nom
+
+    );
+
+    if (autres.length) {
+
+        c.append(
+
+            el("h3", "Personnes de cette même notice")
+
+        );
+
+        autres.forEach(x => {
+
+            c.append(
+
+                bouton(
+
+                    x.nom,
+
+                    () => ficheJuste(x)
+
+                )
+
+            );
+
+        });
+
+    }
+
+    if (rJustes) {
+
+        c.append(
+
+            lien(
+
+                rJustes.url,
+
+                "Télécharger le recueil complet",
+
+                rJustes.nom
+
+            )
+
+        );
+
+    }
+
+}
+
+// ==========================================
+// GALERIE D'ARCHIVES
+// ==========================================
 
 function afficherArchives() {
 
-    const liste = $("listeArchives");
+    const c = $("listeArchives");
 
-    liste.replaceChildren();
+    c.replaceChildren();
 
-    archives.forEach((archive, i) => {
+    archives.forEach((a, i) => {
 
-        const carte = creer(
-            "article", "", "card archive"
-        );
+        const carte = el("article", "", "card");
 
-        const img = creer("img");
+        const img = el("img", "", "photo");
 
-        img.src = archive.url;
+        img.src = a.url;
 
-        img.alt = "Archive historique numérisée";
-
-        img.onclick = () => agrandirArchive(archive);
+        img.alt = "Page source " + (i + 1);
 
         carte.append(
+
             img,
-            creer("h3", "Page d'archive " + (i + 1))
-        );
 
-        const associes = personnes.filter(
-            p => archive.dossiers.includes(p.dossier)
-        );
+            el("h3", "Page d'archive " + (i + 1)),
 
-        carte.append(
-            creer("p", "Fiches associées :")
-        );
+            el(
 
-        associes.forEach(p => {
+                "p",
 
-            const bouton = creer("button", p.nom);
+                [...a.dossiers].map(
 
-            bouton.onclick = () => afficherFiche(p);
+                    d => d.split("/").pop()
 
-            carte.append(bouton);
+                ).join(", ")
 
-        });
+            ),
 
-        const zoom = creer("button", "Agrandir");
+            bouton(
 
-        zoom.onclick = () => agrandirArchive(archive);
+                "Agrandir et consulter",
 
-        carte.append(
-            creer("br"),
-            zoom,
-            telecharger(
-                archive.url,
-                archive.nom,
-                "Télécharger"
+                () => ficheArchive(a)
+
             )
+
         );
 
-        liste.append(carte);
+        c.append(carte);
 
     });
+
 }
 
-function agrandirArchive(archive) {
+function ficheArchive(a) {
 
-    const img = creer("img");
+    const c = ouvrir("Page source numérisée");
 
-    img.src = archive.url;
+    const img = el("img");
 
-    img.alt = "Document historique agrandi";
+    img.src = a.url;
 
-    $("contenuModal").replaceChildren(
-        creer("h2", "Archive historique"),
+    img.alt = "Document historique";
+
+    c.append(
+
         img,
-        telecharger(
-            archive.url,
-            archive.nom,
-            "Télécharger l'image"
-        )
+
+        lien(a.url, "Télécharger la page", a.nom),
+
+        el("h3", "Fiches associées")
+
     );
 
-    ouvrirModal();
+    train.filter(
+
+        p => a.dossiers.has(p.dossier)
+
+    ).forEach(p => {
+
+        c.append(
+
+            bouton(p.nom, () => ficheTrain(p))
+
+        );
+
+    });
+
 }
+
+// ==========================================
+// CHRONOLOGIE HISTORIQUE
+// ==========================================
 
 function afficherChronologie() {
 
-    const evenements = [
+    const c = $("listeChronologie");
 
-        ["1927", "Naissance de Jeanine Lejard",
-            "Jeanine Lejard"],
+    c.replaceChildren();
 
-        ["1944", "Le Train fantôme et la déportation",
-            "Ange Alvarez"],
+    const dates = [
 
-        ["1945", "Mort de Jeanine Lejard à Ravensbrück",
-            "Jeanine Lejard"],
+        [
+            "1927",
+            "Naissance de Jeanine Lejard",
+            "Jeanine Lejard"
+        ],
 
-        ["1985", "Document électoral de Jean Garcin",
-            "Jean Garcin"],
+        [
+            "1944",
+            "Le Train fantôme",
+            "Ange Alvarez"
+        ],
 
-        ["1990", "Témoignage de Juliette Combe",
-            "Juliette Combe"],
+        [
+            "1945",
+            "Mort de Jeanine Lejard à Ravensbrück",
+            "Jeanine Lejard"
+        ],
 
-        ["1991", "Témoignage d'Antoine Redondo",
-            "Antoine Redondo"],
+        [
+            "1985",
+            "Document électoral de Jean Garcin",
+            "Jean Garcin"
+        ],
 
-        ["2011", "Commémoration à Sorgues",
-            "Ange Alvarez"],
+        [
+            "1990",
+            "Témoignage de Juliette Combe",
+            "Juliette Combe"
+        ],
 
-        ["2022", "Travail de mémoire de l'Amicale",
-            "Jean-Daniel Simonet"]
+        [
+            "1991",
+            "Témoignage d’Antoine Redondo",
+            "Antoine Redondo"
+        ],
+
+        [
+            "2011",
+            "Commémoration à Sorgues",
+            "Ange Alvarez"
+        ],
+
+        [
+            "2022",
+            "Travail de mémoire de l’Amicale",
+            "Jean-Daniel Simonet"
+        ]
 
     ];
 
-    const liste = $("listeChronologie");
+    for (const [date, titre, nom] of dates) {
 
-    liste.replaceChildren();
+        const a = el("article");
 
-    evenements.forEach(([date, titre, nom]) => {
+        a.append(
 
-        const event = creer("div", "", "event");
+            el("b", date),
 
-        event.append(
-            creer("strong", date),
-            creer("h3", titre)
+            el("h3", titre)
+
         );
 
-        const personne = personnes.find(
-            p => p.nom === nom
-        );
+        const p = train.find(x => x.nom === nom);
 
-        if (personne) {
+        if (p) {
 
-            const bouton = creer(
-                "button", "Voir la fiche associée"
+            a.append(
+
+                bouton(
+
+                    "Voir la fiche associée",
+
+                    () => ficheTrain(p)
+
+                )
+
             );
-
-            bouton.onclick = () => afficherFiche(personne);
-
-            event.append(bouton);
 
         }
 
-        liste.append(event);
+        c.append(a);
 
-    });
+    }
+
 }
+
+// ==========================================
+// TÉLÉCHARGEMENTS
+// ==========================================
+
+function afficherDownloads() {
+
+    const d = $("downloads");
+
+    d.replaceChildren();
+
+    if (rTrain) {
+
+        d.append(
+
+            lien(
+
+                rTrain.url,
+
+                "Télécharger le ZIP original",
+
+                rTrain.nom
+
+            )
+
+        );
+
+        if (rTrain.index) {
+
+            d.append(
+
+                lien(
+
+                    rTrain.index,
+
+                    "Télécharger l’index original",
+
+                    "INDEX.docx"
+
+                )
+
+            );
+
+        }
+
+    }
+
+    if (rJustes) {
+
+        d.append(
+
+            lien(
+
+                rJustes.url,
+
+                "Télécharger le recueil des Justes",
+
+                rJustes.nom
+
+            )
+
+        );
+
+    }
+
+}
+
+// ==========================================
+// CARTE INTERACTIVE
+// ==========================================
 
 function afficherCarte() {
 
-    const [lat, lon] = $("selectionLieu")
+    const [lat, lon] = $("lieux")
         .value.split(",").map(Number);
 
     const bbox = [
+
         lon - 0.055,
+
         lat - 0.027,
+
         lon + 0.055,
+
         lat + 0.027
+
     ].join(",");
 
     $("map").src =
-        "https://www.openstreetmap.org/export/embed.html" +
-        "?bbox=" + encodeURIComponent(bbox) +
-        "&layer=mapnik&marker=" + lat + "," + lon;
+
+        "https://www.openstreetmap.org/export/embed.html"
+
+        + "?bbox=" + bbox
+
+        + "&layer=mapnik&marker=" + lat + "," + lon;
+
 }
 
-$("recherche").addEventListener(
-    "input", afficherPersonnes
-);
+// ==========================================
+// CHARGEMENT AUTOMATIQUE DEPUIS GITHUB
+// ==========================================
 
-$("filtre").addEventListener(
-    "change", afficherPersonnes
-);
+async function charger(type) {
 
-$("selectionLieu").addEventListener(
-    "change", afficherCarte
-);
+    const importer = type === "train"
 
-$("fermerModal").onclick = () => $("modal").close();
+        ? importerTrain
 
-$("importZIP").addEventListener("change", async e => {
+        : importerJustes;
 
-    const fichier = e.target.files[0];
+    const statut = $(
 
-    if (!fichier) return;
+        type === "train"
 
-    try {
+        ? "statutTrain"
 
-        await chargerDonnees(
-            await fichier.arrayBuffer()
-        );
+        : "statutJustes"
 
-    } catch (erreur) {
+    );
 
-        $("statut").textContent = erreur.message;
+    if (typeof JSZip === "undefined") {
+
+        statut.textContent =
+
+            "JSZip ne s’est pas chargé. Vérifie ta connexion.";
+
+        return;
 
     }
-});
 
-async function initialiser() {
+    for (const nom of FICHIERS[type]) {
 
-    afficherCarte();
+        try {
 
-    try {
+            const r = await fetch(
 
-        const reponse = await fetch(
-            encodeURIComponent(NOM_ZIP)
-        );
+                "./" + encodeURIComponent(nom)
 
-        if (!reponse.ok) {
+            );
 
-            throw new Error("Fichier ZIP introuvable");
+            if (!r.ok) continue;
+
+            await importer(
+
+                await r.arrayBuffer(),
+
+                nom
+
+            );
+
+            return;
+
+        } catch (e) {
+
+            console.warn(nom, e);
 
         }
 
-        await chargerDonnees(
-            await reponse.arrayBuffer()
-        );
-
-    } catch (erreur) {
-
-        $("statut").textContent =
-            "Impossible de charger le ZIP automatiquement. " +
-            "Vérifiez sa présence sur GitHub ou importez-le manuellement.";
-
-        console.error(erreur);
     }
+
+    statut.textContent =
+
+        "Fichier introuvable ou illisible. "
+
+        + "Utilise l’import manuel ci-dessous.";
+
 }
 
-initialiser();
+// ==========================================
+// IMPORTATION MANUELLE
+// ==========================================
+
+function importManuel(id, importer, statut) {
+
+    $(id).onchange = async e => {
+
+        const f = e.target.files[0];
+
+        if (!f) return;
+
+        try {
+
+            await importer(
+
+                await f.arrayBuffer(),
+
+                f.name
+
+            );
+
+        } catch (err) {
+
+            $(statut).textContent =
+
+                "Erreur : " + err.message;
+
+        }
+
+    };
+
+}
+
+// ==========================================
+// INITIALISATION DU SITE
+// ==========================================
+
+$("rechercheTrain").oninput = afficherTrain;
+
+$("filtreTrain").onchange = afficherTrain;
+
+$("rechercheJustes").oninput = afficherJustes;
+
+$("filtreJustes").onchange = afficherJustes;
+
+$("fermer").onclick = () => $("modal").close();
+
+$("lieux").onchange = afficherCarte;
+
+importManuel(
+
+    "fichierTrain",
+
+    importerTrain,
+
+    "statutTrain"
+
+);
+
+importManuel(
+
+    "fichierJustes",
+
+    importerJustes,
+
+    "statutJustes"
+
+);
+
+afficherChronologie();
+
+afficherCarte();
+
+charger("train");
+
+charger("justes");
 
 </script>
 
